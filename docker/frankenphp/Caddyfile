@@ -6,11 +6,15 @@
 	root /app/public
 	encode zstd br gzip
 
-	@static {
-		path /uploads/* /assets/* /bundles/*
-		path *.ico *.css *.js *.webp *.jpeg *.jpg *.png *.gif *.svg *.woff2
+	# AssetMapper changes the URL whenever the asset content changes.
+	@versionedAsset path_regexp versionedAsset ^/assets/.+-[A-Za-z0-9_-]{7}\.[^/]+$
+	header @versionedAsset Cache-Control "public, max-age=31536000, immutable"
+
+	# Revalidate stable URLs, including HTML, uploads and asset metadata.
+	@revalidate {
+		not path_regexp ^/assets/.+-[A-Za-z0-9_-]{7}\.[^/]+$
 	}
-	header @static Cache-Control "public, max-age=31536000, immutable"
+	header @revalidate Cache-Control "no-cache"
 
 	@phpRoute {
 		not file {path}
