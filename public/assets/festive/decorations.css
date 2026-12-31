@@ -1,0 +1,181 @@
+.cdos-festive-art,
+.cdos-festive-art * {
+    pointer-events: none;
+    user-select: none;
+}
+
+.cdos-festive-art {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    opacity: .74;
+}
+
+.cdos-festive-edge-west, .cdos-festive-edge-east,
+.cdos-festive-edge-north, .cdos-festive-edge-south {
+    position: fixed;
+    width: 50px;
+    height: auto;
+    z-index: 35;
+    opacity: .65;
+    transform: rotate(90deg);
+}
+.cdos-festive-edge-west { left: -13px; top: 38%; }
+.cdos-festive-edge-east { right: -13px; bottom: 23%; }
+.cdos-festive-edge-north { right: -14px; top: 26%; }
+.cdos-festive-edge-south { left: -14px; bottom: 13%; }
+@media (max-width: 900px) {
+    .cdos-festive-edge-west, .cdos-festive-edge-east { width: 35px; }
+    .cdos-festive-edge-north, .cdos-festive-edge-south { display: none; }
+}
+
+.cdos-festive-definitions {
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+}
+
+@media screen {
+    .cdos-festive-anchor {
+        position: relative;
+    }
+}
+
+.cdos-festive-logo {
+    top: 0;
+    right: 0;
+    width: 1.45rem;
+    height: .9rem;
+    opacity: .98;
+}
+
+/* Keep the entire SVG viewport, including its motion, inside pt-32 / pb-20. */
+.cdos-festive-lead {
+    top: 1rem;
+    left: 6%;
+    width: clamp(7rem, 15vw, 11rem);
+    height: 6rem;
+    opacity: .9;
+}
+
+.cdos-festive-yearmark {
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(34vw, 10.5rem);
+    height: 6rem;
+    color: #1e40af;
+    opacity: .96;
+}
+.cdos-festive-pendants {
+    top: 0;
+    right: 5%;
+    width: min(24vw, 12rem);
+    height: auto;
+    opacity: .96;
+}
+.cdos-festive-burst, .cdos-festive-gems, .cdos-festive-lower {
+    width: clamp(5rem, 11vw, 9rem);
+    height: 4.5rem;
+}
+.cdos-festive-burst { top: 2.75rem; right: 25%; }
+.cdos-festive-gems { top: .5rem; left: 26%; --cdos-festive-period: 13s; }
+.cdos-festive-lower { bottom: .25rem; left: 15%; }
+@media (max-width: 56rem) {
+    .cdos-festive-burst, .cdos-festive-gems { display: none; }
+    .cdos-festive-lead { width: 24vw; left: 3%; }
+}
+
+.cdos-festive-trail {
+    bottom: .25rem;
+    right: 11%;
+    width: 8rem;
+    height: 4.5rem;
+}
+
+.cdos-festive-left,
+.cdos-festive-right {
+    top: .5rem;
+    width: clamp(5rem, 10vw, 7rem);
+    height: 4rem;
+}
+
+.cdos-festive-left {
+    left: 3%;
+}
+
+.cdos-festive-right {
+    right: 6%;
+    --cdos-festive-period: 14s;
+}
+
+.cdos-festive-end, .cdos-festive-finale,
+footer > .cdos-festive-yearmark {
+    top: .125rem;
+    width: 5.5rem;
+    height: 2.75rem;
+    opacity: .95;
+}
+
+.cdos-festive-end { left: 7%; }
+.cdos-festive-finale { right: 6%; }
+footer > .cdos-festive-yearmark { color: white; }
+
+@media (max-width: 40rem) {
+    .cdos-festive-trail {
+        right: 3%;
+        width: 6rem;
+    }
+
+    .cdos-festive-anchor:not(:first-child) > .cdos-festive-right {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cdos-festive-float {
+        animation: cdos-festive-drift var(--cdos-festive-period, 10s) ease-in-out infinite alternate;
+    }
+
+    .cdos-festive-glint {
+        animation: cdos-festive-light 7s ease-in-out infinite alternate;
+    }
+
+    .cdos-festive-sway {
+        transform-origin: 15% 50%;
+        animation: cdos-festive-turn var(--cdos-festive-period, 12s) ease-in-out infinite alternate;
+    }
+
+    .cdos-festive-art > g:nth-child(even) > use {
+        animation-delay: -5s;
+    }
+
+    .cdos-festive-art > g:nth-child(3) > use {
+        animation-delay: -9s;
+    }
+
+    :root.cdos-festive-paused .cdos-festive-art use {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes cdos-festive-drift {
+    from { transform: translateY(2px); }
+    to { transform: translateY(-3px); }
+}
+
+@keyframes cdos-festive-light {
+    from { opacity: .62; transform: scale(.88); }
+    to { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes cdos-festive-turn {
+    from { transform: rotate(-1.5deg); }
+    to { transform: rotate(2deg); }
+}
+
+@media print {
+    .cdos-festive-art {
+        display: none;
+    }
+}

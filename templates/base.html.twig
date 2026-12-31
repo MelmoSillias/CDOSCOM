@@ -219,5 +219,12 @@
             </script>
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
+
+        {% if currentRoute in ['app_home', 'section_about', 'section_team', 'section_contact', 'section_location', 'section_appointment', 'services_index', 'service_show', 'news_index', 'news_show'] %}
+            <script id="cdos-festive-entry" data-logo="{{ asset('assets/img/logoCDOS.png') }}" data-dev="{{ app.environment == 'dev' ? '1' : '0' }}">
+                ((entry) => import('{{ asset('assets/festive/index.js')|escape('js') }}')
+                    .then(module => module.start(entry)).catch(() => {}))(document.currentScript);
+            </script>
+        {% endif %}
     </body>
 </html>
