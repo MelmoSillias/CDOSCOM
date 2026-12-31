@@ -2,7 +2,7 @@
 export const config = {
     enabled: true,
     year: 2027,
-    startDate: '2026-01-01T00:00:00Z',
+    startDate: '2027-01-01T00:00:00Z',
     endDate: '2027-04-01T00:00:00Z',
     duration: 10000,
     maxDisplays: 5,
