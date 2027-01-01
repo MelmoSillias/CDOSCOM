@@ -42,11 +42,60 @@
 }
 
 .cdos-festive-logo {
-    top: 0;
-    right: 0;
-    width: 1.45rem;
-    height: .9rem;
+    top: -.65rem;
+    right: -.65rem;
+    width: 3.5rem;
+    height: 2rem;
     opacity: .98;
+}
+
+.cdos-festive-logo-pendants {
+    top: 2.6rem;
+    left: -.35rem;
+    width: 4.4rem;
+    height: 2.5rem;
+    opacity: .95;
+}
+
+.cdos-festive-heading {
+    top: -1.6rem;
+    left: 0;
+    width: 4.5rem;
+    height: 2rem;
+    opacity: .9;
+}
+.text-center > .cdos-festive-heading,
+.text-center > h2 > .cdos-festive-heading {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cdos-festive-button {
+    top: -.9rem;
+    right: -.3rem;
+    width: 2.8rem;
+    height: 1.6rem;
+    opacity: .95;
+}
+.cdos-festive-card {
+    top: .2rem;
+    right: .3rem;
+    width: 3.5rem;
+    height: 2rem;
+    opacity: .85;
+}
+.cdos-festive-section-bottom {
+    bottom: .35rem;
+    right: 4%;
+    width: clamp(5rem, 12vw, 9rem);
+    height: 3rem;
+    --cdos-festive-period: 15s;
+}
+
+@media (max-width: 40rem) {
+    .cdos-festive-heading { width: 3.5rem; }
+    .cdos-festive-card { width: 2.75rem; }
+    .cdos-festive-logo-pendants { width: 3.5rem; }
 }
 
 /* Keep the entire SVG viewport, including its motion, inside pt-32 / pb-20. */

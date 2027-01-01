@@ -5,7 +5,7 @@ export const config = {
     startDate: '2027-01-01T00:00:00Z',
     endDate: '2027-04-01T00:00:00Z',
     duration: 10000,
-    maxDisplays: 5,
+
     enableDecorations: true,
     enableParallax: true,
     veilCenter: .55,
@@ -29,30 +29,22 @@ export function previewMode(dev, { hostname, search }) {
 export function visits(dev) {
     const key = `cdos_new_year_${config.year}${dev ? '_preview' : ''}`;
     const sessionKey = key + '_session_shown';
-    function count() {
-        const value = JSON.parse(localStorage.getItem(key) || '{}').displayCount ?? 0;
-        return Number.isSafeInteger(value) && value >= 0 ? value : config.maxDisplays;
-    }
+
     return {
         eligible() {
             try {
-                return !sessionStorage.getItem(sessionKey) && count() < config.maxDisplays;
+                return !sessionStorage.getItem(sessionKey);
             } catch { return false; } // Prefer decorations alone to repeated welcomes.
         },
         record() {
             try {
-                const displayCount = count() + 1;
                 sessionStorage.setItem(sessionKey, '1');
-                localStorage.setItem(key, JSON.stringify({
-                    displayCount, lastDisplayedAt: new Date().toISOString(),
-                    completed: displayCount >= config.maxDisplays, version: String(config.year),
-                }));
                 return true;
             } catch { return false; }
         },
         reset() {
             try {
-                localStorage.removeItem(key);
+
                 sessionStorage.removeItem(sessionKey);
             } catch { /* Storage can be blocked by browser policy. */ }
         },

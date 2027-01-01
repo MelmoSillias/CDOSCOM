@@ -112,7 +112,8 @@ export function decorate() {
     const placements = [
         [document.body, 'edge-west', curl + motif('star', 120, 16)],
         [document.body, 'edge-east', enamel + motif('confetti', 32, 42)],
-        [logo?.parentElement, 'logo', motif('star', 47, 40, 2.2) + motif('pearl', 99, 58, 1.3)],
+        [logo?.parentElement, 'logo', curl + motif('star', 47, 40, 1.3)],
+                [logo?.parentElement, 'logo-pendants', pendants],
         [document.body, 'edge-north', jewels],
         [document.body, 'edge-south', scatter],
         [hero, 'lead', curl],
@@ -134,6 +135,24 @@ export function decorate() {
         [footer, 'finale', fireworks + motif('tooth', 118, 55, .54)],
     ];
 
+    const accents = [jewels, curl, enamel, fireworks, scatter, smile];
+    document.querySelectorAll('main > section').forEach((section, index) => {
+        placements.push([section, 'section-bottom', accents[index % accents.length]]);
+    });
+    document.querySelectorAll('main h2').forEach((heading, index) => {
+        placements.push([heading, 'heading', accents[index % accents.length]]);
+    });
+    document.querySelectorAll(
+        '#navbar a.rounded-full, #mobile-menu a.rounded-full, main a.rounded-full, '
+        + 'main a.rounded-lg, main button[type="submit"]'
+    ).forEach((button, index) => {
+        placements.push([button, 'button', index % 2 ? scatter : jewels]);
+    });
+    document.querySelectorAll('main .shadow-lg.rounded-xl, main .shadow-xl.rounded-xl, main article')
+        .forEach((card, index) => {
+            if (index < 12) placements.push([card, 'card', accents[index % accents.length]]);
+        });
+
     const nodes = [];
     const hosts = new Set();
     for (const [host, position, content] of placements) {
@@ -143,7 +162,8 @@ export function decorate() {
             document.body.append(defs);
             nodes.push(defs);
         }
-        if (host !== document.body && !host.classList.contains('cdos-festive-anchor')) {
+        if (host !== document.body && getComputedStyle(host).position === 'static'
+                    && !host.classList.contains('cdos-festive-anchor')) {
             host.classList.add('cdos-festive-anchor');
             hosts.add(host);
         }

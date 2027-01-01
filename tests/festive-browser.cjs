@@ -69,7 +69,7 @@ async function run(browser) {
     assert.equal(await page.locator('.cdos-festive-year').isVisible(), true);
     await page.click('.cdos-festive-skip');
     await visit('/?festive=reset');
-    await page.waitForFunction(() => !localStorage.getItem('cdos_new_year_2027_preview'));
+    await page.waitForFunction(() => !sessionStorage.getItem('cdos_new_year_2027_preview_session_shown'));
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.addInitScript(() => {
         Date.now = () => Date.parse('2027-03-31T12:00:00Z');
@@ -111,22 +111,25 @@ async function sessions() {
                 page.on('request', r => { if (r.url().includes('/festive/')) assets.push(r.url()); });
                 await page.addInitScript(({ date, i }) => {
                     Date.now = () => Date.parse(date + 'T00:00:00Z');
-                    if (i === 7) Object.defineProperty(window, 'localStorage', { get() { throw Error('blocked'); } });
+                    if (i === 7) Object.defineProperty(window, 'sessionStorage', { get() { throw Error('blocked'); } });
                     Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined });
                 }, { date, i });
                 await page.goto(url + '/a-propos', { waitUntil: 'domcontentloaded' });
                 if (i > 0 && i < 8) await page.waitForSelector(art);
                 await wait(400);
                 if (i === 0 || i === 8) assert.equal(await page.locator(art).count(), 0);
-                assert.equal(await page.locator(welcome).count(), i > 0 && i <= 5 ? 1 : 0);
-                if (i > 0 && i <= 5) {
+                assert.equal(await page.locator(welcome).count(), i > 0 && i <= 6 ? 1 : 0);
+                if (i > 0 && i <= 6) {
                     if (i === 1) {
                         await page.waitForFunction(() => document.querySelector('.cdos-festive-year')?.style.opacity === '1');
                         assert.equal(await page.locator('.cdos-festive-year').isVisible(), true);
                     }
                     await page.click('.cdos-festive-skip');
                     await page.waitForSelector(welcome, { state: 'detached' });
-                    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cdos_new_year_2027')).displayCount), i);
+                    assert.equal(await page.evaluate(() => sessionStorage.getItem('cdos_new_year_2027_session_shown')), '1');
+                    await page.reload({ waitUntil: 'domcontentloaded' });
+                    await page.waitForSelector(art);
+                    assert.equal(await page.locator(welcome).count(), 0);
                 }
                 assert.ok(!assets.some(path => path.includes('/three/')));
                 console.log('OK', date, i);

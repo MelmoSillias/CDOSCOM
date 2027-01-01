@@ -18,23 +18,27 @@ test('preview requires both dev and loopback', () => {
     }
 });
 
-test('five sessions, reloads, preview isolation and blocked storage', () => {
+test('every new session, reloads, preview isolation and blocked storage', () => {
     function storage() {
         const map = new Map();
         return { getItem: key => map.get(key), setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
     }
-    Object.defineProperty(globalThis, 'localStorage', { value: storage(), configurable: true });
-    for (let i = 1; i <= 6; ++i) {
+    Object.defineProperty(globalThis, 'localStorage', { get() { throw new Error('unused'); }, configurable: true });
+    for (let i = 1; i <= 10; ++i) {
         Object.defineProperty(globalThis, 'sessionStorage', { value: storage(), configurable: true });
         const store = visits(false);
-        assert.equal(store.eligible(), i <= 5);
-        if (i <= 5) assert.ok(store.record());
+        assert.equal(store.eligible(), true);
+        assert.ok(store.record());
         assert.equal(visits(false).eligible(), false);
     }
-    visits(true).record();
+    assert.equal(visits(true).eligible(), true);
+    assert.ok(visits(true).record());
     visits(true).reset();
-    assert.equal(JSON.parse(localStorage.getItem('cdos_new_year_2027')).displayCount, 5);
-    Object.defineProperty(globalThis, 'localStorage', { get() { throw new Error('blocked'); } });
+    assert.equal(visits(true).eligible(), true);
+    assert.equal(visits(false).eligible(), false);
+    visits(false).reset();
+    assert.equal(visits(false).eligible(), true);
+    Object.defineProperty(globalThis, 'sessionStorage', { get() { throw new Error('blocked'); }, configurable: true });
     assert.equal(visits(false).eligible(), false);
     assert.equal(visits(false).record(), false);
 });
