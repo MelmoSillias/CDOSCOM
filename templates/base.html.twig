@@ -69,7 +69,7 @@
             <script src="https://cdn.jsdelivr.net/npm/jquery.min.js"></script>
         {% endblock %}
     </head>
-    <body class="bg-white text-gray-800">
+    <body class="min-h-screen flex flex-col bg-white text-gray-800">
 
         {% set siteConfig = seoSiteConfig %}
         {% set contact = siteConfig.contact ?? {} %}
@@ -85,16 +85,16 @@
         {% set activeClass = 'is-active font-semibold' %}
 
         <nav id="navbar" class="sticky top-0 w-full z-50 transition-all duration-300 py-4 bg-blue-800 shadow-lg">
-            <div class="container mx-auto px-6 md:px-12">
-                <div class="flex justify-between items-center overflow-x-auto whitespace-nowrap">
-                    <div class="flex items-center flex-shrink-0">
-                        <div class="w-[64px] h-[64px] rounded-full flex items-center justify-center mr-3">
+            <div class="container mx-auto px-4 sm:px-6 xl:px-12">
+                <div class="flex justify-between items-center gap-3">
+                    <div class="flex items-center min-w-0">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 rounded-full flex items-center justify-center mr-3">
                             <img src="{{ asset('assets/img/logoCDOS.png') }}" alt="Logo du Cabinet dentaire Ousmane Sow">
                         </div>
-                        <a href="{{ path('app_home') }}" class="text-2xl font-bold text-white whitespace-nowrap"><small>Cabinet dentaire</small> <br> Ousmane Sow</a>
+                        <a href="{{ path('app_home') }}" class="min-w-0 text-lg sm:text-2xl font-bold text-white break-words"><small>Cabinet dentaire</small> <br> Ousmane Sow</a>
                     </div>
 
-                    <div class="hidden lg:flex items-center space-x-6 whitespace-nowrap">
+                    <div class="hidden xl:flex items-center gap-4 flex-shrink-0 whitespace-nowrap">
                         <a href="{{ path('app_home') }}#home" class="nav-link text-white hover:text-blue-200 {{ currentRoute == 'app_home' ? activeClass : '' }}" aria-current="{{ currentRoute == 'app_home' ? 'page' : 'false' }}">Accueil</a>
                         <a href="{{ path('section_about') }}" class="nav-link text-white hover:text-blue-200 {{ currentRoute == 'section_about' ? activeClass : '' }}" aria-current="{{ currentRoute == 'section_about' ? 'page' : 'false' }}">À propos</a>
                         <a href="{{ path('section_team') }}" class="nav-link text-white hover:text-blue-200 {{ currentRoute == 'section_team' ? activeClass : '' }}" aria-current="{{ currentRoute == 'section_team' ? 'page' : 'false' }}">Équipe</a>
@@ -105,14 +105,14 @@
                         <a href="{{ path('section_appointment') }}" class="ml-4 bg-white text-blue-800 px-6 py-2 rounded-full font-medium hover:bg-blue-100 transition whitespace-nowrap">Prendre RDV</a>
                     </div>
 
-                    <button id="mobile-menu-button" class="lg:hidden text-white focus:outline-none ml-4 flex-shrink-0 z-51">
+                    <button id="mobile-menu-button" type="button" aria-label="Ouvrir le menu" aria-controls="mobile-menu" class="xl:hidden text-white focus:outline-none flex-shrink-0 z-51">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </nav>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-blue-800 w-full absolute left-0 mt-4 py-4 px-6 z-50">
+        <div id="mobile-menu" class="hidden xl:hidden bg-blue-800 w-full absolute left-0 mt-4 py-4 px-6 z-50">
             <div class="flex flex-col space-y-4">
                 <a href="{{ path('app_home') }}#home" class="text-white hover:text-blue-200 {{ currentRoute == 'app_home' ? activeClass : '' }}" aria-current="{{ currentRoute == 'app_home' ? 'page' : 'false' }}">Accueil</a>
                 <a href="{{ path('section_about') }}" class="text-white hover:text-blue-200 {{ currentRoute == 'section_about' ? activeClass : '' }}" aria-current="{{ currentRoute == 'section_about' ? 'page' : 'false' }}">À propos</a>
@@ -126,11 +126,11 @@
             </div>
         </div>
 
-        <main>
+        <main class="flex-1">
             {% block body %}{% endblock %}
         </main>
 
-        <footer class="bg-blue-900 text-white py-12">
+        <footer class="shrink-0 bg-blue-900 text-white py-12">
             <div class="container mx-auto px-6 md:px-12">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div>
